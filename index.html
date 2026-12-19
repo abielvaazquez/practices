@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Write it in English</title>
+<meta name="claude:search" content="Minimalist English spelling practice game. Choose numbers (easy, medium, hard), days of the week or months of the year: you see five items in Spanish or digits and type them in English. Gives instant feedback while you type and points out the mistake. Similar to a spelling drill.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5f2;--ink:#1d1d1b;--mute:#8a8984;--line:#d9d7d0;--ok:#2f7d4f;--bad:#b3402f;--surface:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--ink:#ecebe6;--mute:#8d8c86;--line:#33332f;--ok:#6dc08c;--bad:#e0806f;--surface:#1f1f1d}}
+:root[data-theme="dark"]{--bg:#171716;--ink:#ecebe6;--mute:#8d8c86;--line:#33332f;--ok:#6dc08c;--bad:#e0806f;--surface:#1f1f1d}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:540px;padding:48px 24px}
+header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:36px;color:var(--mute);font-size:15px}
+h1{font-size:20px;font-weight:normal;margin:0;color:var(--ink)}
+button{font:inherit;font-size:16px;cursor:pointer;border-radius:2px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.link{background:none;border:0;color:var(--mute);padding:0;text-decoration:underline}
+.menu p{color:var(--mute);margin:0 0 28px;font-size:16px;line-height:1.5}
+.lv{display:flex;justify-content:space-between;align-items:baseline;width:100%;padding:20px 0;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);text-align:left;border-radius:0}
+.lv:first-of-type{border-top:1px solid var(--line)}
+.lv b{font-weight:normal;font-size:24px}
+.lv span{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+.lv:hover b{text-decoration:underline}
+.row{display:grid;grid-template-columns:150px 1fr 24px;align-items:center;gap:16px;padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.num{font-size:32px;font-variant-numeric:tabular-nums}
+input{font:inherit;font-size:18px;width:100%;padding:8px 0;border:0;background:transparent;color:var(--ink);outline:none;border-bottom:1px solid transparent}
+input:focus{border-bottom-color:var(--ink)}
+input:disabled{color:var(--ink)}
+.mark{font-size:20px;text-align:center}
+.ok .mark{color:var(--ok)}.bad .mark{color:var(--bad)}
+.fb{grid-column:2/4;font-size:15px;color:var(--bad);min-height:0;line-height:1.4}
+.fb:empty{display:none}
+.actions{margin-top:32px;display:flex;gap:12px;align-items:center}
+.primary{padding:10px 22px;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.score{margin-left:auto;color:var(--mute);font-size:16px}
+.tip{margin-top:28px;color:var(--mute);font-size:14px;line-height:1.5}
+.row{position:relative}
+.cf{position:absolute;width:5px;height:8px;border-radius:1px;pointer-events:none;z-index:2}
+.hide{display:none!important}
+.row.voc{grid-template-columns:170px 1fr 24px}.voc .num{font-size:26px}
+@media(max-width:440px){.row,.row.voc{grid-template-columns:1fr 24px}.num{grid-column:1/3;font-size:28px}.fb{grid-column:1/3}.row input{grid-column:1}}
+</style>
+</head>
+<body>
+<main>
+<section id="home" class="menu">
+<header><h1>Write it in English</h1></header>
+<p>Escribe en inglés lo que ves. Elige qué practicar.</p>
+<button class="lv" data-mode="numbers"><b>Numbers</b><span>números</span></button>
+<button class="lv" data-mode="days"><b>Days</b><span>días de la semana</span></button>
+<button class="lv" data-mode="months"><b>Months</b><span>meses del año</span></button>
+</section>
+<section id="menu" class="menu hide">
+<header><h1>Numbers</h1><button class="link" id="menuBack">Back</button></header>
+<p>Elige un nivel.</p>
+<button class="lv" data-lv="easy"><b>Easy</b><span>1 – 99</span></button>
+<button class="lv" data-lv="medium"><b>Medium</b><span>100 – 999</span></button>
+<button class="lv" data-lv="hard"><b>Hard</b><span>1,000 – 999,999</span></button>
+</section>
+<section id="dmenu" class="menu hide">
+<header><h1>Days</h1><button class="link" id="dmenuBack">Back</button></header>
+<p>Elige un nivel.</p>
+<button class="lv" data-dlv="easy"><b>Easy</b><span>en orden</span></button>
+<button class="lv" data-dlv="normal"><b>Normal</b><span>aleatorio</span></button>
+</section>
+<section id="mmenu" class="menu hide">
+<header><h1>Months</h1><button class="link" id="mmenuBack">Back</button></header>
+<p>Elige un nivel.</p>
+<button class="lv" data-mlv="easy"><b>Easy</b><span>los 12, en orden</span></button>
+<button class="lv" data-mlv="normal"><b>Normal</b><span>aleatorio</span></button>
+</section>
+<section id="game" class="hide">
+<header><h1 id="lvname"></h1><button class="link" id="back">Menu</button></header>
+<div id="rows"></div>
+<div class="actions">
+<button id="next" class="primary hide">New numbers</button>
+<span class="score" id="score"></span>
+</div>
+<p class="tip" id="tip"></p>
+</section>
+</main>
+<script>
+var ones=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+var tens=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function words(n){
+ if(n<20)return ones[n];
+ if(n<100)return tens[Math.floor(n/10)]+(n%10?"-"+ones[n%10]:"");
+ if(n<1000)return ones[Math.floor(n/100)]+" hundred"+(n%100?" "+words(n%100):"");
+ return words(Math.floor(n/1000))+" thousand"+(n%1000?" "+words(n%1000):"");
+}
+var LV={easy:{name:"Easy",min:1,max:99},medium:{name:"Medium",min:100,max:999},hard:{name:"Hard",min:1000,max:999999}};
+var mode="numbers",dlv=null,lv=null,round=0,nums=[],answers=[],dirty=[],done=[],total=0,clean=0,finished=false;
+var $=function(id){return document.getElementById(id)};
+var rowsEl=$("rows"),nextBtn=$("next");
+
+function evaluate(raw,ans){
+ var t=raw.toLowerCase().replace(/[–—]/g,"-").replace(/\s+/g," ").replace(/^ /,"");
+ if(!t)return{s:"empty"};
+ if(t===ans)return{s:"ok"};
+ if(ans.indexOf(t)===0)return{s:"progress"};
+ var i=0;while(i<t.length&&i<ans.length&&t[i]===ans[i])i++;
+ if(i>=ans.length)return{s:"bad",m:"Sobra texto: el número ya está completo."};
+ var rest=t.slice(i),a=ans[i],c=t[i];
+ var w=rest.split(/[ -]/)[0];
+ if(w&&w[0]==="a"&&"and".indexOf(w)===0&&(w==="and"||rest===w))
+  return{s:"bad",m:"No se usa “and”: sigue directo con el siguiente número."};
+ if(a==="-")return{s:"bad",m:"Falta el guion (-) entre las dos palabras."};
+ if(a===" "&&c==="-")return{s:"bad",m:"Aquí va un espacio, no un guion."};
+ var start=Math.max(ans.lastIndexOf(" ",i),ans.lastIndexOf("-",i))+1;
+ var end=i;while(end<ans.length&&ans[end]!==" "&&ans[end]!=="-")end++;
+ var exp=ans.slice(start,end);
+ var typed=t.slice(start).split(/[ -]/)[0];
+ if(!typed)return{s:"bad",m:"Falta una palabra: “"+exp+"”."};
+ if(c===" "||c==="-")return{s:"bad",m:"“"+typed+"” está incompleta: es “"+exp+"”."};
+ return{s:"bad",m:"“"+typed+"” no es correcto: es “"+exp+"”."};
+}
+
+var VOC={
+ days:[["lunes","Monday"],["martes","Tuesday"],["miércoles","Wednesday"],["jueves","Thursday"],["viernes","Friday"],["sábado","Saturday"],["domingo","Sunday"]],
+ months:[["enero","January"],["febrero","February"],["marzo","March"],["abril","April"],["mayo","May"],["junio","June"],["julio","July"],["agosto","August"],["septiembre","September"],["octubre","October"],["noviembre","November"],["diciembre","December"]]
+};
+function evalWord(raw,ans){
+ var t=raw.replace(/^\s+|\s+$/g,"");
+ if(!t)return{s:"empty"};
+ var tl=t.toLowerCase(),al=ans.toLowerCase();
+ if(al.indexOf(tl)===0){
+  for(var j=0;j<t.length;j++){if(t[j]!==ans[j])return{s:"bad",m:j===0?"En inglés va con mayúscula inicial.":"Solo la primera letra va en mayúscula."};}
+  return t===ans?{s:"ok"}:{s:"progress"};
+ }
+ if(tl.indexOf(al)===0)return{s:"bad",m:"Sobra texto: la palabra ya está completa."};
+ return{s:"bad",m:"“"+t+"” no es correcto: es “"+ans+"”."};
+}
+function start(m,key){
+ mode=m;lv=m==="numbers"?LV[key]:null;dlv=(m==="days"||m==="months")?key:null;round=0;total=0;clean=0;
+ $("home").classList.add("hide");$("menu").classList.add("hide");$("dmenu").classList.add("hide");$("mmenu").classList.add("hide");$("game").classList.remove("hide");
+ $("lvname").textContent=m==="numbers"?"Numbers · "+lv.name:m==="days"?"Days · "+(key==="easy"?"Easy":"Normal"):"Months · "+(key==="easy"?"Easy":"Normal");
+ $("tip").textContent=m==="numbers"?"Usa guion del 21 al 99 (forty-two). Sin “and”: 125 → one hundred twenty-five.":"En inglés, los días y los meses se escriben con mayúscula inicial.";
+ newRound();
+}
+function newRound(){
+ round++;finished=false;nums=[];answers=[];dirty=[];done=[];rowsEl.innerHTML="";
+ var N=dlv==="easy"?(mode==="days"?7:12):5;
+ for(var i=0;i<N;i++){
+  var n,lab,ans;
+  if(mode==="numbers"){do{n=Math.floor(Math.random()*(lv.max-lv.min+1))+lv.min;}while(nums.indexOf(n)>-1);lab=n.toLocaleString("en-US");ans=words(n);}
+  else{if(dlv==="easy"){n=i;}else{do{n=Math.floor(Math.random()*VOC[mode].length);}while(nums.indexOf(n)>-1);}lab=VOC[mode][n][0];ans=VOC[mode][n][1];}
+  nums.push(n);answers.push(ans);dirty.push(false);done.push(false);
+  var d=document.createElement("div");d.className="row"+(mode==="numbers"?"":" voc");
+  d.innerHTML='<span class="num">'+lab+'</span><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="'+lab+' in English"><span class="mark"></span><div class="fb" aria-live="polite"></div>';
+  rowsEl.appendChild(d);
+  (function(idx,row){
+   row.querySelector("input").addEventListener("input",function(e){onType(idx,row,e.target)});
+  })(i,d);
+ }
+ nextBtn.classList.add("hide");
+ $("score").textContent="Round "+round+(total?" · "+clean+" / "+total+" sin errores":"");
+ rowsEl.querySelector("input").focus();
+}
+function onType(i,row,inp){
+ var r=(mode==="numbers"?evaluate:evalWord)(inp.value,answers[i]),fb=row.querySelector(".fb"),mark=row.querySelector(".mark");
+ row.classList.remove("ok","bad");
+ if(r.s==="bad"){dirty[i]=true;row.classList.add("bad");mark.textContent="✗";fb.textContent=r.m;}
+ else if(r.s==="ok"){
+  row.classList.add("ok");mark.textContent="✓";fb.textContent="";inp.disabled=true;done[i]=true;confetti(row);
+  var all=done.every(Boolean);
+  if(all){finish();}else{
+   var ins=rowsEl.querySelectorAll("input");
+   for(var k=0;k<ins.length;k++){if(!done[k]){ins[k].focus();break;}}
+  }
+ } else {mark.textContent="";fb.textContent="";}
+}
+function confetti(row){
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var m=row.querySelector(".mark"),rr=row.getBoundingClientRect(),mr=m.getBoundingClientRect();
+ var cx=mr.left-rr.left+mr.width/2-2,cy=mr.top-rr.top+mr.height/2-4;
+ var cols=["var(--ok)","var(--ink)","var(--mute)"];
+ for(var k=0;k<12;k++){
+  var p=document.createElement("span");p.className="cf";
+  p.style.left=cx+"px";p.style.top=cy+"px";p.style.background=cols[k%cols.length];
+  row.appendChild(p);
+  var ang=(Math.PI*2*k)/12+Math.random()*.5,dist=22+Math.random()*22;
+  var dx=Math.cos(ang)*dist,dy=Math.sin(ang)*dist-8;
+  var a=p.animate([{transform:"translate(0,0) rotate(0deg)",opacity:1},{transform:"translate("+dx+"px,"+(dy+14)+"px) rotate("+(Math.random()*360)+"deg)",opacity:0}],{duration:650+Math.random()*250,easing:"cubic-bezier(.15,.7,.3,1)"});
+  a.onfinish=(function(el){return function(){el.remove()}})(p);
+ }
+}
+function finish(){
+ finished=true;
+ var c=dirty.filter(function(x){return !x}).length;
+ total+=done.length;clean+=c;
+ $("score").textContent=c+" / "+done.length+" sin errores · total "+clean+" / "+total;
+ nextBtn.classList.remove("hide");nextBtn.focus();
+}
+document.querySelectorAll(".lv").forEach(function(b){b.onclick=function(){
+ var m=b.getAttribute("data-mode"),k=b.getAttribute("data-lv"),d=b.getAttribute("data-dlv"),e=b.getAttribute("data-mlv");
+ if(m==="numbers"){$("home").classList.add("hide");$("menu").classList.remove("hide");}
+ else if(m==="days"){$("home").classList.add("hide");$("dmenu").classList.remove("hide");}
+ else if(m==="months"){$("home").classList.add("hide");$("mmenu").classList.remove("hide");}
+ else if(e){start("months",e);}
+ else if(m){start(m);}
+ else if(d){start("days",d);}
+ else{start("numbers",k);}
+}});
+$("menuBack").onclick=function(){$("menu").classList.add("hide");$("home").classList.remove("hide");};
+$("dmenuBack").onclick=function(){$("dmenu").classList.add("hide");$("home").classList.remove("hide");};
+$("mmenuBack").onclick=function(){$("mmenu").classList.add("hide");$("home").classList.remove("hide");};
+$("back").onclick=function(){$("game").classList.add("hide");$(mode==="numbers"?"menu":mode==="days"?"dmenu":"mmenu").classList.remove("hide");};
+nextBtn.onclick=newRound;
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&finished)newRound();});
+</script>
+</body>
+</html>
